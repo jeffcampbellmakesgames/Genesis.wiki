@@ -8,9 +8,9 @@ This tutorial walks through how to create a new code generation plugin step by s
 * Create a new class `HelloWorldPlugin` and make it implement `IPreProcessor` from the `Genesis.Plugin` namespace.
 * Build the project and copy the contents of the `bin` folder to a new folder in the `Plugins` folder of your `GenesisCLI` installation.
 * Add the new plugin to your genesis config by either:
-    * If using Unity, you can update your `GenesisSettings` asset to include your new config by selecting the `Auto Import` button on the inspector.
+    * If using Unity, you can update your `GenesisSettings` asset to include your new config by selecting the `Auto Import` button on the inspector OR.
     * Generating a new genesis config by opening the command line to the `GenesisCLI` installation folder and entering `dotnet genesis.cli.dll config create` OR.
-    * Opening an existing genesis config and add the full type name (including namespace) of your `HelloWorldPlugin` to the `value` entry of the key-value-pairs with keys `Genesis.PreProcessors` and `Genesis.AllPreProcessors` OR.
+    * Opening an existing genesis config and add the full type name (including namespace) of your `HelloWorldPlugin` to the `value` entry of the key-value-pairs with keys `Genesis.PreProcessors` and `Genesis.AllPreProcessors`.
 
 **Redacted Example Json**
 ```
