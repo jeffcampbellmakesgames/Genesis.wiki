@@ -5,14 +5,15 @@ As a user, leveraging Genesis is very easy. At a high level, it involves:
 * Using any of the pre-included Genesis plugin attributes to decorate your existing code where code generation is desired.
 * Running code generation runner to create the desired script files.
 
-### Configuring Code Generation
+## Configuring Code Generation
 
 The first thing you will want to do is to create a `GenesisSettings` asset in the project. This will enable you to configure which plugins should generate code, where it should be output to, and other per-plugin settings. A Unity project can have a single or multiple `GenesisSettings` assets to generate different subsets of code. An example of how this can be useful might be using two different `GenesisSettings` instances with one for generating production code and another for generating fixtures for Unit Tests.
 
 ![Genesis Settings Inspector](https://github.com/jeffcampbellmakesgames/Genesis/blob/develop/Images/GenesisSettingsInspector.png)
 
-There are several default included plugin settings exposed here when importing and using Genesis.
+There are several plugins included by default in Genesis that help to facilitate common code-generation functions such as merging files with the same name, converting line endings, and writing code-generated files to disk. Their settings are exposed for users to configure on the `GenesisSettings` asset.
 
+### Plugin Settings
 #### General Code Generation
 
 This section houses core project settings for Genesis to execute code generation.
@@ -31,9 +32,6 @@ This section enables a user to limit the scope of reflection for data providers 
 
 * **Assembly Whitelist**: The comma delimited array of assemblies that searching via reflection for Data Providers should be limited to.
 
-##### For Devs
-Data providers are recommended to take advantage of this feature by implementing `IConfigurable` and use `AssembliesConfig` to acquire these user settings for which assemblies should be searched via reflection if enabled. `ReflectionTools` is a great example of a utility class that can then be used in a DataProvider to limit reflection search scope to only the assmblies the user has specified.
-
 #### Convert Line Endings
 
 This allows a user to configure the line endings all code-generated files generated from this `GenesisSettings` instance. This can be useful where one line ending type is preferred over another or plugins create files with mixed line endings which often causes Unity to warn about in the console.
@@ -42,22 +40,11 @@ This allows a user to configure the line endings all code-generated files genera
 
 This allows a user to specify the root folder all code-generated files will be written to directly or in a subfolder to.
 
-### Running Code Generation
+## Running Code Generation
 
 Once you have a `GenesisSettings` asset created and configured, there are multiple ways to easily kick off a code-generation run:
 * Running the menu item "Tools/JCMG/Genesis/Generate Code" will execute code-gen for all `GenesisSettings` assets in the project. There is also a hotkey to execute this command via pressing **Ctrl + Shift + G** or **CMD + Shift + G**.
 * Selecting one or more `GenesisSettings` assets in the **Project** window, right-clicking, and selecting the context menu item **Genesis => Generate Code** will execute-code gen just for those assets/.
 * When selecting a single `GenesisSettings` asset, on its inspector underneath **Actions** you can click a button labeled **Generate Code** to execute code-gen just for that asset.
 
-You'll notice at this point that there are likely not any generated files. Thats because Genesis plugins uses C# reflection to search through your code to find any classes decorated with custom attributes like `[FactoryKeyEnumFor]` as an example and generates code based on the discovered results.
-
-## For Developers
-
-Adding code generation capabilities to your game or library can help to:
-* Automate creation of boilerplate, repetitive code files.
-* Reduce creation of bugs from manually writing or copying and pasting repetitive scripts.
-* Add to or extend APIs based on user code-base.
-
-Genesis enables you to add code-generation to any game or library by offering:
-* A multi-stage code-generation process with a fine degree of control
-* Exposing several plugin types for integrating customized logic
+Where there are multiple `GenesisSettings` instances, a code generation run will be executed for the steps listed above in sequence of when they were discovered. During that time Unity's compilation and AssetDatabase will be locked until either all code generation runs have completed or an error occurs, at which point both will be unlocked.
