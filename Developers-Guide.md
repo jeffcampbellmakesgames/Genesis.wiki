@@ -24,5 +24,10 @@ The process for generating code in Genesis is pretty straightforward. Starting a
 	* All `ICodeGenerator` plugins are passed the superset of `CodeGeneratorData` derives instances and return a set of zero or more `CodeGenFile` instances representing a code-generated file.
 	* All `IPostProcessor` plugins are passed the superset of all `CodeGenFile` instances and execute their logic.
 
-##### For Devs
-Data providers are recommended to take advantage of this feature by implementing `IConfigurable` and use `AssembliesConfig` to acquire these user settings for which assemblies should be searched via reflection if enabled. `ReflectionTools` is a great example of a utility class that can then be used in a DataProvider to limit reflection search scope to only the assmblies the user has specified.
+## Best Practices
+
+### Filtering Types for Reflection
+
+The types a `DataProvider` can inspect can be limited to a subset by taking advantage of the `AssembliesConfig`. This enables a plugin to limit types inspected to only those from certain assemblies.
+
+This feature can be used by implementing `IConfigurable` and use `AssembliesConfig` to acquire these user settings for which assemblies should be searched via reflection if enabled. `ReflectionTools` is a great example of a utility class that can then be used in a `IDataProvider` to limit reflection search scope to only the assemblies the user has specified.
