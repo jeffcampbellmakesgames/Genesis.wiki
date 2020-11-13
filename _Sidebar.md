@@ -2,7 +2,6 @@
 
 - [[Home|Home]]
 - [[Installation|Installation]]
-- [[Getting Started]]
 - [[Usage|Usage]]
 - [[Developers Guide]]
 - [[Support|Support]]
