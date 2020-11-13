@@ -2,8 +2,10 @@
 
 - [[Home|Home]]
 - [[Installation|Installation]]
-- [[Usage|Usage]]
 - [[Getting Started]]
+- [[Usage|Usage]]
+- [[Plugins]]
+- [[Developers Guide]]
 - [[Support|Support]]
 - [[Contributing|Contributing]]
 - [[Release Checklist| Release Checklist]]
