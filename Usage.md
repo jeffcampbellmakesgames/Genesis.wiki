@@ -1,9 +1,12 @@
 ## For Users
-
-As a user, leveraging Genesis is very easy. At a high level, it involves:
+Once Genesis is added as a package, leveraging Genesis is very easy. At a high level, it involves:
+* Extracting the `Genesis.CLI.zip` contents
 * Creating a `GenesisSettings` asset and configuring it.
 * Using any of the pre-included Genesis plugin attributes to decorate your existing code where code generation is desired.
 * Running code generation runner to create the desired script files.
+
+## Extract Genesis.CLI application
+Code generation is executed by a .Net Core console app `Genesis.CLI`. Each Genesis release contains the most up-to-date version of this application in a zip file named `Genesis.CLI.zip` located in the `External` folder. The contents of this zip file should be extracted to a directory outside of the `Assets` folder and the path to it set in the `Project Settings/Genesis` installation path field. This enables the Unity project to locate and execute code generation using this console app.
 
 ## Configuring Code Generation
 
