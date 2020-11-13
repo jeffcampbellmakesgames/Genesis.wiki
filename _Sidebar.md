@@ -4,7 +4,6 @@
 - [[Installation|Installation]]
 - [[Getting Started]]
 - [[Usage|Usage]]
-- [[Plugins]]
 - [[Developers Guide]]
 - [[Support|Support]]
 - [[Contributing|Contributing]]
