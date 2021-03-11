@@ -42,3 +42,6 @@ Extract the contents of the folder to a location outside of the `Assets` folder.
 In order for Unity to find the `Genesis.CLI` CLI executable for code-generation, we need to configure the Genesis project settings. Open up the project settings at `Edit -> Project Settings`. Set the `Installation Folder` to the path of the extracted `Genesis.CLI` executable.
 
 <a href="https://imgur.com/c9L50JH"><img src="https://i.imgur.com/c9L50JH.png" title="source: imgur.com" /></a>
+
+### Next Steps
+To continue with Genesis usage, see [here](https://github.com/jeffcampbellmakesgames/Genesis/wiki/Usage).
