@@ -39,7 +39,7 @@ In order for Unity to find the `Genesis.CLI` CLI executable for code-generation,
 <a href="https://imgur.com/eWZ8uRe"><img src="https://i.imgur.com/eWZ8uRe.png" title="source: imgur.com" /></a>
 
 #### Genesis.CLI application
-Code generation is executed by a .Net Core console app `Genesis.CLI`. Each Genesis release contains the most up-to-date version of this application in a zip file named `Genesis.CLI.zip` located in the `External` folder. The contents of this zip file are extracted to your installation directory specified in the Project Settings for Genesis when clicking the `Update Genesis.CLI`. This enables the Unity project to locate and execute code generation using this console app.
+Code generation is executed by a .Net Core console app `Genesis.CLI`. Each Genesis release contains the most up-to-date version of this application in a zip file named `Genesis.CLI.zip` located in the `External` folder. The contents of this zip file are extracted to your installation directory specified in the Project Settings for Genesis when clicking the `Update Genesis.CLI` button. This enables the Unity project to locate and execute code generation using this console app.
 
 On subsequent updates of the Genesis package, a new version of this CLI will be included in that zip and whenever scripts are reloaded if the existing installation is out of date with the package version a prompt will request to perform this update step. If code generation is attempted with an out of date installation, this will be halted and  a console warning about this issue will be sent to the console instead until the installation is updated.
 
