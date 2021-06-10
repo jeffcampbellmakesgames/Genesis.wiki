@@ -10,24 +10,47 @@ Genesis enables you to add code-generation to any game or library by offering:
 * Exposing several plugin types for integrating customized logic
 
 ## Genesis Architecture
+![Genesis Architecture Flow](https://i.imgur.com/CAql2P2.png)
+
 The process for generating code in Genesis is pretty straightforward. Starting a code generation run will walk through the following stages:
 
-![Genesis Architecture Flow](https://github.com/jeffcampbellmakesgames/Genesis/blob/develop/Images/GenesisArchitecture.png)
+* The target Visual Studio solution is loaded and each project included in the solution is parsed for all of it's types via Roslyn.
+* All .Net Core plugin assemblies are loaded from the plugin path.
+* All plugin types are discovered via reflection.
+* All configs are loaded (base64 and file).
+* For each config:
+    * Execute all code generation plugins that are enabled in the current config. This flow is based on the **Plugin Flow** below.
 
-* **Setup** 
-	* All plugin types are discovered via reflection and:
-		* If they implement `ICacheable` are assigned a shared cache between all other `ICacheable` plugins
-		* If they implement `IConfigurable` they are assigned the `GenesisSettings` instance for this run.
-* **Code Generation**
-	* All `IPreProcessor` plugins execute.
-	* All `IDataProvider` plugins are executed and return a set of zero or more `CodeGeneratorData` instances. 
-	* All `ICodeGenerator` plugins are passed the superset of `CodeGeneratorData` derives instances and return a set of zero or more `CodeGenFile` instances representing a code-generated file.
-	* All `IPostProcessor` plugins are passed the superset of all `CodeGenFile` instances and execute their logic.
+### Plugin Flow
+![Plugin Execution Flow](https://i.imgur.com/d3oLroF.png)
+
+* All plugin types are discovered via reflection and:
+	* If they implement `ICacheable` are assigned a `MemoryCache` instance that is shared between all other `ICacheable` plugins.
+	* If they implement `IConfigurable` they are assigned the `IGenesisSettings` instance for this run. This contains all configuration settings for this run.
+* All `IPreProcessor` plugins execute.
+* All `IDataProvider` plugins are executed and return an array of zero or more `CodeGeneratorData` instances. 
+* All `ICodeGenerator` plugins are passed the superset of `CodeGeneratorData` derives instances and return a set of zero or more `CodeGenFile` instances representing a code-generated file.
+* All `IPostProcessor` plugins are passed the superset of all `CodeGenFile` instances and execute their logic.
 
 ## Best Practices
 
-### Filtering Types for Reflection
+### Filtering Types
 
 The types a `DataProvider` can inspect can be limited to a subset by taking advantage of the `AssembliesConfig`. This enables a plugin to limit types inspected to only those from certain assemblies.
 
-This feature can be used by implementing `IConfigurable` and use `AssembliesConfig` to acquire these user settings for which assemblies should be searched via reflection if enabled. `ReflectionTools` is a great example of a utility class that can then be used in a `IDataProvider` to limit reflection search scope to only the assemblies the user has specified.
+This feature can be used by implementing `IConfigurable` and use `AssembliesConfig` to acquire the config settings for which assemblies should be searched if enabled.
+
+**Example Implementation**
+```csharp
+/// <inheritdoc />
+public CodeGeneratorData[] GetData()
+{
+	var codeGenData = new List<CodeGeneratorData>();
+	var filteredTypeSymbols =
+		_assembliesConfig.FilterTypeSymbols(_memoryCache.GetNamedTypeSymbols());
+	codeGenData.AddRange(GetFactoryCodeGeneratorData(filteredTypeSymbols));
+	codeGenData.AddRange(GetFactoryEnumCodeGeneratorData(filteredTypeSymbols));
+
+	return codeGenData.ToArray();
+}
+```
