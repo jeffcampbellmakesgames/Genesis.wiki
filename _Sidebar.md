@@ -3,7 +3,9 @@
 - [[Home|Home]]
 - [[Installation|Installation]]
 - [[Usage|Usage]]
-- [[Developers Guide]]
+- Developers Guide
+    - [[Architecture]]
+    - [[Best Practices]]
 - [[Support|Support]]
 - [[Contributing|Contributing]]
 - [[Release Checklist| Release Checklist]]
