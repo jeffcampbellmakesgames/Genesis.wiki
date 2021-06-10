@@ -5,6 +5,7 @@
 - [[Usage|Usage]]
 - Developers Guide
     - [[Architecture]]
+    - [[Writing Plugins]]
     - [[Best Practices]]
 - [[Support|Support]]
 - [[Contributing|Contributing]]
