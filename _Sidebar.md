@@ -6,6 +6,7 @@
 - Developers Guide
     - [[Architecture]]
     - [[Writing Plugins]]
+    - [[Distributing Plugins for Users]]
     - [[Best Practices]]
 - [[Support|Support]]
 - [[Contributing|Contributing]]
