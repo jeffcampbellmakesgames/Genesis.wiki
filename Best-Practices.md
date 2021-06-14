@@ -20,3 +20,16 @@ public CodeGeneratorData[] GetData()
 	return codeGenData.ToArray();
 }
 ```
+
+### Automating copying custom plugins to your Genesis.CLI installation
+In order to easily iterate on custom Genesis plugins, I will often add a post-build copy step to the C# assembly project they are contained in so that whenever built they will be automatically included with the installation. The snippet below would be added as a child element of the root `Project` XML element.
+
+```xml
+<Target Name="CopyBuildArtifacts" AfterTargets="Build">
+   <ItemGroup>
+      <DataFiles Include="$(ProjectDir)$(OutDir)**\*.*" />
+   </ItemGroup>
+   <Copy SourceFiles="@(DataFiles)" DestinationFolder="$(ProjectDir)..\..\GenesisCLI\Plugins\%(RecursiveDir)" SkipUnchangedFiles="true" />
+</Target>
+```
+
