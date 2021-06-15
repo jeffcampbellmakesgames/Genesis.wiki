@@ -1,8 +1,23 @@
 ## For Users
-Once Genesis is added as a package and the Genesis.CLI executable is installed, leveraging Genesis is very easy. At a high level, it involves:
+Once Genesis is added as a package, configuring and leveraging Genesis is very easy. At a high level, it involves:
+* Setting the Genesis CLI path and installing it
 * Creating a `GenesisSettings` asset and configuring it.
 * Using any of the pre-included Genesis plugin attributes to decorate your existing code where code generation is desired.
 * Running code generation runner to create the desired script files.
+
+## Installing the Genesis CLI and configuring Genesis Project Settings
+
+In order for Unity to find the `Genesis.CLI` CLI executable for code-generation, we need to configure the Genesis project settings. Open up the project settings at `Edit -> Project Settings`.
+
+<a href="https://imgur.com/FguJWVI"><img src="https://i.imgur.com/FguJWVI.png" title="source: imgur.com" /></a>
+
+1. Set the `Installation Folder` to a path outside of the Unity Assets folder (it's important that it's outside of the Assets folder as Unity cannot handle .Net Core assemblies or exes). Once this is done, Click the `Update Genesis CLI` button. This will extract the `Genesis.CLI` executable and dependencies to that folder.
+2. If any `PluginInstallerConfigs` are present, click the `Install or Update All Plugins` button.
+
+#### Genesis.CLI application
+Code generation is executed by a .Net Core console app `Genesis.CLI`. Each Genesis release contains the most up-to-date version of this application in a zip file named `Genesis.CLI.zip` located in the `External` folder. The contents of this zip file are extracted to your installation directory specified in the Project Settings for Genesis when clicking the `Update Genesis.CLI` button. This enables the Unity project to locate and execute code generation using this console app.
+
+On subsequent updates of the Genesis package, a new version of this CLI will be included in that zip and whenever scripts are reloaded if the existing installation is out of date with the package version a prompt will request to perform this update step. If code generation is attempted with an out of date installation, this will be halted and  a console warning about this issue will be sent to the console instead until the installation is updated.
 
 ## Configuring Code Generation
 
@@ -35,11 +50,11 @@ For example, disabling the "Write Code Gen Files to Disk" `IPostProcessor` plugi
 
 #### Assemblies
 
-This section enables a user to limit the scope of reflection for data providers and other plugins to an array of white-listed assemblies. By default, this feature is turned off, but is recommended to enhance the performance of code generation runs, particularly in larger projects where there may be many assemblies. 
+This section enables a user to limit the scope of types for data providers and other plugins to an array of white-listed assemblies. By default, this feature is turned off, but is recommended to limit the scope of types enhance the performance of code generation runs, particularly in larger projects where there may be many assemblies. 
 
-* **Do Use Whitelist**: If enabled, searching via  reflection for Data Providers will be limited to the array of assemblies below. Otherwise all loaded assemblies will be searched.
+* **Do Use Whitelist**: If enabled, searching via Roslyn for Data Providers will be limited to the array of assemblies below. Otherwise all loaded assemblies will be searched.
 
-* **Assembly Whitelist**: The comma delimited array of assemblies that searching via reflection for Data Providers should be limited to.
+* **Assembly Whitelist**: The comma delimited array of assemblies that searching via Roslyn for Data Providers should be limited to.
 
 #### Convert Line Endings
 
