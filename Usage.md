@@ -8,11 +8,21 @@ Once Genesis is added as a package and the Genesis.CLI executable is installed, 
 
 The first thing you will want to do is to create a `GenesisSettings` asset in the project. This will enable you to configure which plugins should generate code, where it should be output to, and other per-plugin settings. A Unity project can have a single or multiple `GenesisSettings` assets to generate different subsets of code. An example of how this can be useful might be using two different `GenesisSettings` instances with one for generating production code and another for generating fixtures for Unit Tests.
 
-![Genesis Settings Inspector](https://github.com/jeffcampbellmakesgames/Genesis/blob/develop/Images/GenesisSettingsInspector.png)
+Create a `GenesisSettings` asset by either: 
+
+* Selecting the menu item `Assets => JCMG => Genesis => GenesisSettings`.
+
+<a href="https://imgur.com/aEIOxGl"><img src="https://i.imgur.com/aEIOxGl.png" title="source: imgur.com" /></a>
+* Right-clicking in the **Project** window and selecting `Create => JCMG => Genesis => GenesisSettings`. 
+
+<a href="https://imgur.com/8PzUejD"><img src="https://i.imgur.com/8PzUejD.png" title="source: imgur.com" /></a>
 
 There are several plugins included by default in Genesis that help to facilitate common code-generation functions such as merging files with the same name, converting line endings, and writing code-generated files to disk. Their settings are exposed for users to configure on the `GenesisSettings` asset.
 
 ### Plugin Settings
+
+![Genesis Settings Inspector](https://github.com/jeffcampbellmakesgames/Genesis/blob/develop/Images/GenesisSettingsInspector.png)
+
 #### General Code Generation
 
 This section houses core project settings for Genesis to execute code generation.
