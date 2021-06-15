@@ -26,8 +26,5 @@ Using the native Unity Package Manager introduced in 2017.2, you can add this li
 
 You will need to have Git installed and available in your system's PATH.
 
-#### Install via classic `.UnityPackage`
-The latest release can be found [here](https://github.com/jeffcampbellmakesgames/Genesis/releases) as a UnityPackage file that can be downloaded and imported directly into your project's Assets folder.
-
 ### Next Steps
 To continue with Genesis usage, see [here](https://github.com/jeffcampbellmakesgames/Genesis/wiki/Usage).
