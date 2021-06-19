@@ -67,11 +67,11 @@ public class ExamplePluginOutputClass { }
   "keyValuePairs": [
     {
       "key": "Genesis.CodeGenerators",
-      "value": "ExampleCodeGeneratorPlugin"
+      "value": "HelloWorldPlugin.ExampleCodeGeneratorPlugin"
     },
     {
       "key": "Genesis.CodeGenerators",
-      "value": "ExampleCodeGeneratorPlugin"
+      "value": "HelloWorldPlugin.ExampleCodeGeneratorPlugin"
     }
   ]
 }
