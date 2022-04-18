@@ -27,7 +27,7 @@ namespace HelloWorldPlugin
     public class ExampleCodeGeneratorPlugin : ICodeGenerator
     {
         /// <inheritdoc />
-        public string Name => nameof(ExamplePlugin);
+        public string Name => nameof(ExampleCodeGeneratorPlugin);
 
         /// <inheritdoc />
         public int Priority => 0;
