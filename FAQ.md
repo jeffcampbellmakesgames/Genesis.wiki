@@ -2,15 +2,10 @@
 
 Yes, this is still available for package use by referencing the `git` tag as part of the URL. `v1.3.0` was the last release for this version of **Genesis**. See the instructions below.
 
-### Install via GIT URL
-Using the native Unity Package Manager introduced in 2017.2, you can add this library as a package by modifying your `manifest.json` file found at `/ProjectName/Packages/manifest.json` to include it as a dependency. See the example below on how to reference it.
+## I'm getting an error that the dotnet file does not exist or that instances of MSBuild could be detected! 
 
-```
-{
-	"dependencies": {
-		...
-		"com.jeffcampbellmakesgames.genesis" : "https://github.com/jeffcampbellmakesgames/genesis.git#upm/v1.3.0",
-		...
-	}
-}
-```
+* First, ensure you have the .Net Core 3.1 runtime and SDK installed and try again. 
+* If this does not resolve your issue, try executing the terminal command below to ensure the dotnet executable can be found in your path.
+
+`ln -s /usr/local/share/dotnet/dotnet /usr/local/bin`
+
